@@ -1,0 +1,397 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+@import "./rslider/responsiveslides.css";
+@import "./material-symbols/index.css";
+
+@import 'quill/dist/quill.snow.css';
+/* @import 'quill/dist/quill.snow'; Duplicate */
+
+@import "select2/dist/css/select2.css";
+@import "./shared-select2-styles.css";
+@import "./ps.css";
+
+@import "./slide.css";
+@import "./legacy-utilities.css";
+@import "./auth/reset-password.css";
+
+@plugin "@tailwindcss/forms";
+
+@theme {
+	--inset-shadow-md: inset 0 2px 3px rgba(0, 0, 0, 0.25);
+
+	/* Screens */
+	--breakpoint-mm: 400px;
+
+	/* Colores Personalizados */
+	--color-apmus-teal-50: #e6fffa;
+	--color-apmus-teal-100: #b2f5ea;
+	--color-apmus-teal-200: #81e6d9;
+	--color-apmus-teal-300: #4fd1c5;
+	--color-apmus-teal-400: #38b2ac;
+	--color-apmus-teal-500: #319795;
+	--color-apmus-teal-600: #2c7a7b;
+	--color-apmus-teal-700: #285e61;
+	--color-apmus-teal-800: #234e52;
+	--color-apmus-teal-900: #1d4044;
+
+	--color-apmus-orange-100: #fff4e6;
+	--color-apmus-orange-200: #ffe0b3;
+	--color-apmus-orange-300: #ffcb80;
+	--color-apmus-orange-400: #ffb34d;
+	--color-apmus-orange-500: #ff9800;
+	--color-apmus-orange-600: #db7d00;
+	--color-apmus-orange-700: #b35f00;
+	--color-apmus-orange-800: #8a4700;
+	--color-apmus-orange-900: #613000;
+
+	/* Alias de colores */
+	--color-primary: #f1f5f9;
+	--color-secondary: #4f5d75;
+	--color-tertiary: #F9FAFB;
+	--color-dark: #111827;
+	--color-light: #ffffff;
+
+	/* Fuentes */
+	--font-custom: 'Monserrat', 'Monserrat-i', sans-serif;
+
+	/* Sombras */
+	--shadow-border-neon-teal: 0 0 6px #81e6d9, 0 0 12px #4fd1c5;
+	--shadow-border-neon-orange: 0 0 6px #ffcb80, 0 0 12px #ff9800;
+	--shadow-border-neon-emerald: 0 0 6px #6ee7b7, 0 0 12px #10b981;
+	--shadow-neon-dir-teal: 2px 2px 8px rgba(255, 165, 0, 0.4), 4px 4px 16px rgba(255, 165, 0, 0.3);
+
+	/* Animaciones Background */
+	--background-position-pos-0: 0% 0%;
+	--background-position-pos-100: 100% 100%;
+	--background-size-size-200: 200% 200%;
+}
+
+
+/* Alpine.js cloak para ocultar elementos hasta que Alpine esté listo */
+[x-cloak] {
+	display: none !important;
+}
+
+@theme {
+	--inset-shadow-md: inset 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* clase para los input file del modulo archivo*/
+@layer components {
+	.apm-input-file {
+		@apply p-1 rounded text-base font-size-14 transition-all cursor-pointer w-fit bg-gray-100 text-gray-800 dark:bg-slate-600 dark:text-gray-100;
+	}
+
+	.apm-input-file::file-selector-button {
+		@apply border-0 p-1 rounded text-base font-size-14 transition-all cursor-pointer bg-teal-600 text-white dark:bg-teal-500 dark:text-white hover:dark:bg-teal-400;
+	}
+
+	.apm-input-file-disabled {
+		@apply bg-slate-600 text-white cursor-not-allowed dark:bg-slate-500 dark:text-white hover:dark:bg-slate-400;
+	}
+
+	/* Efectos Neon personalizados con Tailwind variants */
+	.neon-b-100 {
+		box-shadow: 0 0 1px rgba(16, 185, 129, 0.2), 0 0 3px rgba(16, 185, 129, 0.4);
+	}
+
+	.dark .neon-b-100 {
+		box-shadow: 0 0 1px rgba(245, 158, 11, 0.2), 0 0 3px rgba(245, 158, 11, 0.4);
+	}
+
+	.neon-b-200 {
+		box-shadow: 0 0 1px rgba(16, 185, 129, 0.3), 0 0 5px rgba(16, 185, 129, 0.6);
+	}
+
+	.dark .neon-b-200 {
+		box-shadow: 0 0 1px rgba(245, 158, 11, 0.3), 0 0 6px rgba(245, 158, 11, 0.6);
+	}
+
+	.neon-b-300 {
+		box-shadow: 0 0 2px rgba(16, 185, 129, 0.4), 0 0 8px rgba(16, 185, 129, 0.7);
+	}
+
+	.dark .neon-b-300 {
+		box-shadow: 0 0 2px rgba(245, 158, 11, 0.4), 0 0 9px rgba(245, 158, 11, 0.7);
+	}
+
+	.neon-b-400 {
+		box-shadow: 0 0 3px rgba(16, 185, 129, 0.5), 0 0 12px rgba(16, 185, 129, 0.8);
+	}
+
+	.dark .neon-b-400 {
+		box-shadow: 0 0 3px rgba(245, 158, 11, 0.5), 0 0 15px rgba(245, 158, 11, 0.8);
+	}
+
+	/* Estilos específicos para el slider V2 */
+	.infp-slide-v2 {
+		@apply w-full block;
+	}
+
+	/* Límite de líneas para texto */
+	.line-clamp-2 {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.line-clamp-3 {
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	/* Clases personalizadas para manual de documentación */
+	.manual-step {
+		@apply bg-slate-100 dark:bg-slate-900/80 rounded-lg p-5 mb-6 border-l-4 border-emerald-500 dark:border-emerald-600;
+	}
+
+	.manual-step-number {
+		@apply flex-shrink-0 w-8 h-8 bg-emerald-500 dark:bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold;
+	}
+
+	.manual-step-content {
+		@apply flex items-start gap-3;
+	}
+
+	.manual-img-container {
+		@apply bg-white dark:bg-slate-800 rounded-lg shadow-md overflow-hidden mb-6 mx-auto;
+		max-width: 70%;
+	}
+
+	.manual-img {
+		@apply w-full;
+	}
+
+	.manual-img-caption {
+		@apply text-sm text-slate-500 dark:text-slate-400 p-3 bg-slate-50 dark:bg-slate-900/50;
+	}
+
+	.manual-info-box {
+		@apply bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-6;
+	}
+
+	.manual-warning-box {
+		@apply bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6;
+	}
+
+	.manual-success-box {
+		@apply bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-lg p-4 mb-6;
+	}
+
+	.manual-section {
+		@apply mb-8;
+	}
+
+	.manual-title {
+		@apply text-2xl font-semibold text-slate-700 dark:text-slate-300 mb-4;
+	}
+
+	.manual-subtitle {
+		@apply text-xl font-semibold text-slate-700 dark:text-slate-300 mb-4;
+	}
+
+	.manual-text {
+		@apply text-slate-600 dark:text-slate-400 mb-6 leading-relaxed;
+	}
+
+	.manual-text-sm {
+		@apply text-slate-600 dark:text-slate-400 mb-4 leading-relaxed;
+	}
+
+	.manual-list {
+		@apply space-y-2 ml-4;
+	}
+
+	.manual-list-item {
+		@apply text-slate-700 dark:text-slate-300;
+	}
+
+	.manual-box-title {
+		@apply block mb-3 font-semibold;
+	}
+
+	.manual-box-title-blue {
+		@apply text-blue-800 dark:text-blue-300 block mb-3;
+	}
+
+	.manual-box-title-amber {
+		@apply text-yellow-800 dark:text-yellow-300 block mb-3;
+	}
+
+	.manual-box-title-emerald {
+		@apply text-emerald-800 dark:text-emerald-300 block mb-3;
+	}
+
+	.manual-highlight {
+		@apply bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 px-2 py-1 rounded font-semibold;
+	}
+
+	.manual-highlight-blue {
+		@apply bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-2 py-1 rounded font-semibold;
+	}
+
+	.manual-file-card {
+		@apply rounded-lg p-5;
+	}
+
+	.manual-file-card-blue {
+		@apply bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-5;
+	}
+
+	.manual-file-card-purple {
+		@apply bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-5;
+	}
+
+	.manual-file-card-title {
+		@apply text-lg font-semibold mb-3;
+	}
+
+	.manual-summary-box {
+		@apply bg-slate-100 dark:bg-slate-900/80 rounded-lg p-5 mb-6;
+	}
+
+	.manual-summary-title {
+		@apply text-slate-800 dark:text-slate-200 block mb-4 text-lg;
+	}
+
+	.manual-ordered-list {
+		@apply space-y-2 ml-6 list-decimal text-slate-700 dark:text-slate-300;
+	}
+}
+
+/* esta vola es magia. nueva propiedad css*/
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-group(*) {
+	animation: fade-in 0.6s ease-in-out;
+}
+
+.material-symbols-outlined {
+	font-variation-settings:
+		'FILL' 1,
+		'wght' 400,
+		'GRAD' 0,
+		'opsz' 24
+}
+
+canvas {
+	pointer-events: none;
+}
+
+/* ========================================
+   SweetAlert2 - Personalización con Tailwind
+   ======================================== */
+.swal2-popup {
+	@apply dark:bg-slate-800 dark:text-slate-100 rounded-lg shadow-2xl grid gap-3 p-3;
+
+}
+
+.swal2-title {
+	@apply dark:text-slate-100 text-xl font-semibold p-0;
+}
+
+.swal2-icon {
+	@apply mx-auto mt-3;
+}
+
+.swal2-html-container {
+	@apply dark:text-slate-300 text-sm p-0;
+}
+
+.swal2-html-container p {
+	@apply m-0 p-2;
+}
+
+.swal2-actions {
+	@apply m-0 gap-4
+}
+
+/* Botones personalizados */
+.swal2-confirm {
+	@apply bg-red-500 hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-700 text-white font-medium px-4 py-2 rounded transition-colors m-0;
+}
+
+.swal2-cancel {
+	@apply bg-gray-500 hover:bg-gray-600 dark:bg-gray-600 dark:hover:bg-gray-700 text-white font-medium px-4 py-2 rounded transition-colors m-0;
+}
+
+.swal2-deny {
+	@apply bg-orange-500 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-700 text-white font-medium px-4 py-2 rounded transition-colors m-0;
+}
+
+/* Iconos */
+.swal2-icon.swal2-warning {
+	@apply border-yellow-500 text-yellow-500;
+}
+
+.swal2-icon.swal2-error {
+	@apply border-red-500 text-red-500;
+}
+
+.swal2-icon.swal2-success {
+	@apply border-green-500 text-green-500;
+}
+
+.swal2-icon.swal2-info {
+	@apply border-blue-500 text-blue-500;
+}
+
+/* Footer */
+.swal2-footer {
+	@apply dark:text-slate-400 text-xs;
+}
+
+/* Animación slide down para CreateCma */
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideUp {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	to {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+}
+
+.animate-slideDown {
+	animation: slideDown 0.3s ease-out;
+}
+
+.animate-slideUp {
+	animation: slideUp 0.3s ease-out forwards;
+}
+
+/* Animación fade out para eliminación de registros */
+@keyframes fadeOut {
+	from {
+		opacity: 1;
+		transform: translateX(0) scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: translateX(-20px) scale(0.95);
+	}
+}
+
+.animate-fade-out {
+	animation: fadeOut 0.5s ease-out forwards;
+}
